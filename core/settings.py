@@ -185,6 +185,9 @@ CORS_ALLOW_HEADERS = [
 GITHUB_API_TOKEN = config('GITHUB_API_TOKEN', default='')
 
 # Logging Configuration
+LOG_DIR = BASE_DIR / 'logs'
+LOG_DIR.mkdir(exist_ok=True)
+
 LOGGING = {
     'version': 1,
     'disable_existing_loggers': False,
