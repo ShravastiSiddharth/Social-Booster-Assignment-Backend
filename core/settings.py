@@ -76,7 +76,7 @@ WSGI_APPLICATION = 'core.wsgi.application'
 # Database - PostgreSQL (Supabase)
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
 
-DATABASE_URL = config('DATABASE_URL')
+DATABASE_URL = config('DATABASE_URL', default='sqlite:///db.sqlite3')
 
 import dj_database_url
 DATABASES = {
@@ -84,9 +84,11 @@ DATABASES = {
         DATABASE_URL,
         conn_max_age=600,
         conn_health_checks=True,
-        ssl_require=True
     )
 }
+# Only require SSL for non-sqlite databases
+if 'sqlite' not in DATABASE_URL:
+    DATABASES['default']['OPTIONS'] = {'sslmode': 'require'}
 
 # Password validation
 AUTH_PASSWORD_VALIDATORS = [

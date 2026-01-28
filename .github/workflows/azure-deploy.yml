@@ -26,6 +26,9 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      - name: Collect Static Files
+        run: python manage.py collectstatic --noinput
+
       # Optional: Add test steps here
       # - name: Run Tests
       #   run: python manage.py test
