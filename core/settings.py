@@ -16,7 +16,11 @@ SECRET_KEY = config('SECRET_KEY', default='django-insecure-change-this-key-in-pr
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = config('DEBUG', default=False, cast=bool)
 
+# Azure App Service uses internal IPs for health checks
+# Allow Azure's internal network and configured hosts
 ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='localhost,127.0.0.1', cast=Csv())
+# Add Azure internal IP range for health checks
+ALLOWED_HOSTS.extend(['169.254.129.3', '.azurewebsites.net'])
 
 # Application definition
 INSTALLED_APPS = [

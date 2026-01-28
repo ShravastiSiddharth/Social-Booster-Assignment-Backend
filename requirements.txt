@@ -17,6 +17,7 @@ python-decouple==3.8
 
 # Third-party API Integration
 requests==2.32.3
+sendgrid==6.11.0
 
 # Validation
 jsonschema==4.20.0
