@@ -1,0 +1,33 @@
+# Django Core
+Django==5.0.1
+djangorestframework==3.14.0
+django-cors-headers==4.3.1
+django-filter==23.5
+
+# Authentication
+djangorestframework-simplejwt==5.3.1
+django-allauth==0.57.0
+
+# Database
+psycopg2-binary==2.9.9
+dj-database-url==2.1.0
+
+# Environment Configuration
+python-decouple==3.8
+
+# Third-party API Integration
+requests==2.32.3
+
+# Validation
+jsonschema==4.20.0
+
+# Production Server
+gunicorn==21.2.0
+whitenoise==6.6.0
+
+# Utilities
+python-dateutil==2.8.2
+pytz==2023.3
+
+# Logging
+django-request-logging==0.7.5
